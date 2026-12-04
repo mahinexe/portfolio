@@ -2,12 +2,16 @@
   "name": "mahinexe-portfolio",
   "private": true,
   "scripts": {
-    "build": "tsc",
-    "build:watch": "tsc --watch",
-    "dev": "node server.js",
-    "start": "node server.js"
+    "build": "tsc --noEmit && esbuild src/main.ts --bundle --splitting --platform=browser --target=es2020 --format=esm --minify --entry-names=[name] --chunk-names=chunks/[name] --outdir=dist",
+    "build:watch": "esbuild src/main.ts --bundle --splitting --platform=browser --target=es2020 --format=esm --minify --entry-names=[name] --chunk-names=chunks/[name] --outdir=dist --watch",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs"
   },
   "devDependencies": {
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "simple-icons": "^16.39.0",
+    "three": "^0.187.0",
     "typescript": "^5.8.2"
   }
 }

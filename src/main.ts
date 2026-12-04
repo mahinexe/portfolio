@@ -184,6 +184,41 @@ const setupMenu = (): void => {
   });
 };
 
+const setupTechGalaxy = (): void => {
+  const galaxy = document.querySelector<HTMLElement>("[data-tech-galaxy]");
+  if (!galaxy) {
+    return;
+  }
+
+  let observer: IntersectionObserver | null = null;
+  const loadGalaxy = (): void => {
+    observer?.disconnect();
+    void import("./tech-galaxy/tech-galaxy")
+      .then(({ initializeTechGalaxy }) => initializeTechGalaxy())
+      .catch((error: unknown) => {
+        console.error("Unable to load the technology globe.", error);
+        const stage = galaxy.querySelector<HTMLElement>("[data-galaxy-stage]");
+        const status = galaxy.querySelector<HTMLElement>("[data-galaxy-status]");
+        stage?.classList.add("is-static");
+        if (status) {
+          status.textContent = "3D preview unavailable · explore the portfolio stack";
+        }
+      });
+  };
+
+  if (typeof IntersectionObserver === "undefined") {
+    loadGalaxy();
+    return;
+  }
+
+  observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      loadGalaxy();
+    }
+  }, { rootMargin: "220px 0px" });
+  observer.observe(galaxy);
+};
+
 const setupSmoothScrolling = (): void => {
   smoothScrollLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -352,6 +387,7 @@ const startContactTyping = async (): Promise<void> => {
 const initialize = (): void => {
   renderGallery();
   setupMenu();
+  setupTechGalaxy();
   setupSmoothScrolling();
   setupCodeTyping();
   setupReveal();

@@ -6,25 +6,24 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' https://cdn.cursors-4u.net https://*.fbcdn.net https://*.fna.fbcdn.net data:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="permissions-policy" content="camera=(), microphone=(), geolocation=(), payment=()" />
   <meta name="description"
     content="Portfolio of Mohammodullah Al Mahin - CSE student, cybersecurity enthusiast, and builder." />
+  <link rel="canonical" href="https://mahinexe.vercel.app/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mahinexe.github.io/portfolio/" />
+  <meta property="og:url" content="https://mahinexe.vercel.app/" />
   <meta property="og:title" content="Mohammodullah Al Mahin | Portfolio" />
   <meta property="og:description"
     content="Portfolio of Mohammodullah Al Mahin - CSE student, cybersecurity enthusiast, and builder." />
-  <meta property="og:image" content="https://mahinexe.github.io/portfolio/img/thumbnail.png" />
+  <meta property="og:image" content="https://mahinexe.vercel.app/img/thumbnail.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://mahinexe.github.io/portfolio/" />
+  <meta name="twitter:url" content="https://mahinexe.vercel.app/" />
   <meta name="twitter:title" content="Mohammodullah Al Mahin | Portfolio" />
   <meta name="twitter:description"
     content="Portfolio of Mohammodullah Al Mahin - CSE student, cybersecurity enthusiast, and builder." />
-  <meta name="twitter:image" content="https://mahinexe.github.io/portfolio/img/thumbnail.png" />
-  <link rel="shortcut icon" type="image/x-icon" href="./img/faviocon.png" />
+  <meta name="twitter:image" content="https://mahinexe.vercel.app/img/thumbnail.png" />
+  <link rel="icon" type="image/png" href="./img/faviocon.png" />
   <title>Mohammodullah Al Mahin | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +46,7 @@
 
   <header class="site-header">
     <a href="#home" class="brand">
-      <img src="./img/logo.png" alt="Mahin logo" />
+      <img src="./img/logo.png" alt="" />
       <span>mahin.exe</span>
     </a>
     <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -105,9 +104,10 @@
       </div>
     </section>
 
-    <section id="about" class="section split-section">
+    <section id="about" class="section split-section" aria-label="About">
       <div class="profile-card reveal">
-        <img src="./img/portrait.jpg" alt="Portrait of Mohammodullah Al Mahin" />
+        <img src="./img/portrait.jpg" alt="Portrait of Mohammodullah Al Mahin" loading="lazy"
+          decoding="async" />
       </div>
       <div class="code-card reveal">
         <div class="terminal-card">
@@ -118,7 +118,7 @@
             <p>about.ts</p>
           </div>
           <div class="terminal-body">
-            <pre><code data-typing-code><span class="ts-keyword">const</span> <span class="ts-variable">experience</span> <span class="ts-operator">=</span> <span class="ts-punc">[</span>
+            <pre><code><span class="ts-keyword">const</span> <span class="ts-variable">experience</span> <span class="ts-operator">=</span> <span class="ts-punc">[</span>
   <span class="ts-punc">{</span>
     <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"Wing Member, Technical Activities"</span><span class="ts-punc">,</span>
     <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"IEEE Computer Society SEU Student Branch Chapter"</span><span class="ts-punc">,</span>
@@ -175,15 +175,48 @@
         <p class="eyebrow">CORE STACK</p>
         <h2>Technologies | Work With | Languages</h2>
       </div>
-      <div class="chip-grid reveal">
-        <span>C</span>
-        <span>C++</span>
-        <span>Python</span>
-        <span>Data Structures</span>
-        <span>Algorithms</span>
-        <span>Git</span>
-        <span>Linux</span>
-        <span>Cybersecurity Fundamentals</span>
+      <div class="tech-galaxy reveal" data-tech-galaxy>
+        <div class="galaxy-layout">
+          <div class="galaxy-stage" data-galaxy-stage>
+            <div class="galaxy-canvas" data-galaxy-canvas aria-hidden="true"></div>
+            <div class="galaxy-fallback" aria-hidden="true">
+              <span class="fallback-orbit fallback-orbit-one"></span>
+              <span class="fallback-orbit fallback-orbit-two"></span>
+              <span class="fallback-core"></span>
+            </div>
+            <div class="galaxy-tooltip" data-galaxy-tooltip aria-hidden="true"></div>
+            <p class="galaxy-status" data-galaxy-status role="status">Drag to rotate · Select a node to explore</p>
+          </div>
+
+          <aside class="technology-panel">
+            <p class="technology-panel-kicker">TECH PROFILE</p>
+            <div data-technology-details aria-live="polite" aria-atomic="true">
+              <p class="technology-prompt">Select a technology to explore.</p>
+            </div>
+            <div class="galaxy-controls" aria-label="Globe controls">
+              <button class="galaxy-control" type="button" data-rotation-toggle aria-pressed="false" aria-label="Pause globe rotation">
+                <span class="control-icon" aria-hidden="true">Ⅱ</span>
+                <span data-rotation-label>Pause rotation</span>
+              </button>
+              <button class="galaxy-control" type="button" data-reset-globe aria-label="Reset globe position">
+                <span class="control-icon" aria-hidden="true">↺</span>
+                <span>Reset view</span>
+              </button>
+              <button class="galaxy-control" type="button" data-clear-selection disabled aria-label="Clear selected technology">
+                <span class="control-icon" aria-hidden="true">×</span>
+                <span>Clear selection</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="technology-library">
+          <div class="library-heading">
+            <h3>Explore the stack</h3>
+            <p>Choose any entry to view its details.</p>
+          </div>
+          <ul class="technology-list" data-technology-list aria-label="Technologies and concepts"></ul>
+        </div>
       </div>
     </section>
 
@@ -194,7 +227,7 @@
       </div>
       <div class="projects-grid">
         <article class="project reveal">
-          <img src="./img/project1.png" alt="Scholarship Allocation System" />
+          <img src="./img/project1.png" alt="Scholarship Allocation System" loading="lazy" decoding="async" />
           <div class="project-content">
             <h3>Scholarship Allocation System</h3>
             <p>Greedy and 0/1 Knapsack allocation logic to balance merit and financial need.</p>
@@ -205,7 +238,7 @@
         </article>
 
         <article class="project reveal">
-          <img src="./img/project2.png" alt="University Course Registration System" />
+          <img src="./img/project2.png" alt="University Course Registration System" loading="lazy" decoding="async" />
           <div class="project-content">
             <h3>University Course Registration System</h3>
             <p>Console-based registration workflow with undo/redo, conflict detection, and credit rules.</p>
@@ -216,7 +249,7 @@
         </article>
 
         <article class="project reveal">
-          <img src="./img/project3.png" alt="JARVIS Assistant" />
+          <img src="./img/project3.png" alt="JARVIS Assistant" loading="lazy" decoding="async" />
           <div class="project-content">
             <h3>JARVIS Assistant</h3>
             <p>Voice-oriented assistant with practical automation routines and command integrations.</p>
@@ -226,7 +259,7 @@
         </article>
 
         <article class="project reveal">
-          <img src="./img/project4.png" alt="AES Encryption and Decryption" />
+          <img src="./img/project4.png" alt="AES Encryption and Decryption" loading="lazy" decoding="async" />
           <div class="project-content">
             <h3>AES Encryption &amp; Decryption</h3>
             <p>Private, browser-based AES-GCM encryption and decryption that keeps sensitive data local.</p>
@@ -237,7 +270,7 @@
         </article>
 
         <article class="project reveal">
-          <img src="./img/project5.png" alt="CalcNova calculator" />
+          <img src="./img/project5.png" alt="CalcNova calculator" loading="lazy" decoding="async" />
           <div class="project-content">
             <h3>CalcNova</h3>
             <p>Offline-first calculator with scientific tools, number-base operations, and unit conversions.</p>
@@ -247,7 +280,7 @@
         </article>
 
         <article class="project reveal">
-          <img src="./img/project6.png" alt="Image compression using SVD" />
+          <img src="./img/project6.png" alt="Image compression using SVD" loading="lazy" decoding="async" />
           <div class="project-content">
             <h3>Image Compression Using SVD</h3>
             <p>Python project exploring low-rank matrix approximation for image reconstruction and compression.</p>
@@ -263,7 +296,7 @@
         <p class="eyebrow">MEMORIES</p>
         <h2>Gallery</h2>
       </div>
-      <div id="gallery-grid" class="gallery-grid reveal" aria-live="polite"></div>
+      <div id="gallery-grid" class="gallery-grid reveal"></div>
     </section>
 
     <section id="education" class="section">
