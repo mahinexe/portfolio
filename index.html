@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Geo&family=IBM+Plex+Mono:wght@400;500;700&family=VT323&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
@@ -62,111 +62,127 @@
 
   <main id="home">
     <section class="hero section">
-      <div class="hero-head reveal">
-        <p class="hero-command"><span class="prompt">$</span> <span class="cmd">whoami</span></p>
-        <h1 class="hero-name">Mohammodullah Al <span>Mahin</span></h1>
-        <p class="hero-tagline">
-          <span class="tag-static">Tech</span>
-          <span class="tag-sep">_</span>
-          <span id="typed-role" class="typed-role"></span><span class="cursor">|</span>
-        </p>
-      </div>
-
-      <div class="hero-visual reveal">
-        <figure class="intro-frame reveal">
-          <img src="./img/man.png" alt="Intro illustration of Mahin" />
-
-        </figure>
+      <div class="hero-copy reveal">
+        <div class="hero-head">
+          <p class="hero-command"><span class="prompt">$</span> <span class="cmd">whoami</span></p>
+          <h1 class="hero-name">Mohammodullah Al <span>Mahin</span></h1>
+          <p class="hero-tagline">
+            <span id="typed-role" class="typed-role" aria-hidden="true"></span><span class="cursor" aria-hidden="true">|</span>
+            <span class="sr-only">Cybersecurity Enthusiast</span>
+          </p>
+        </div>
+        <p class="hero-description">CSE student at Southeast University, exploring cybersecurity, ethical hacking, Linux, network security, and software development. I enjoy learning how technology works, understanding security challenges, and building useful digital solutions.</p>
+        <ul class="hero-tags" aria-label="Technology and interests">
+          <li>Cybersecurity</li>
+          <li>Ethical Hacking</li>
+          <li>Linux</li>
+          <li>Networking</li>
+          <li>Software Development</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">
+            <span>Explore Projects</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </a>
+          <a class="btn btn-ghost" href="./resume.pdf" download="Mohammodullah_Al_Mahin_CV.pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg>
+            <span>Download CV</span>
+          </a>
+        </div>
+        <nav class="hero-socials" aria-label="Social profiles">
+          <a href="https://github.com/mahinexe" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.1.69-.22.69-.48v-1.89c-2.8.61-3.39-1.19-3.39-1.19-.46-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.02 1.53 1.02.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.35-2.23-.25-4.57-1.12-4.57-4.97 0-1.1.39-2 1.02-2.71-.1-.25-.45-1.28.1-2.67 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.85c.85 0 1.71.11 2.52.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.39.2 2.42.1 2.67.63.71 1.02 1.61 1.02 2.71 0 3.86-2.34 4.71-4.58 4.97.36.31.68.92.68 1.86v2.76c0 .27.18.59.69.48A10 10 0 0 0 12 2Z" /></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/mahinexe334" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM5.5 10h2.88v8.5H5.5V10Zm4.57 0h2.76v1.16h.04c.38-.72 1.32-1.48 2.72-1.48 2.9 0 3.43 1.91 3.43 4.39v4.43h-2.88v-3.93c0-.94-.02-2.15-1.31-2.15-1.31 0-1.51 1.02-1.51 2.08v4h-2.88V10Z" /></svg>
+          </a>
+          <a href="https://www.instagram.com/mahin.exe" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.5A2.5 2.5 0 0 0 4.5 7v10A2.5 2.5 0 0 0 7 19.5h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5H7Zm5 2.75A4.75 4.75 0 1 1 7.25 12 4.75 4.75 0 0 1 12 7.25Zm0 2.5A2.25 2.25 0 1 0 14.25 12 2.25 2.25 0 0 0 12 9.75Zm5.12-3.06a1.13 1.13 0 1 1-1.13 1.13 1.13 1.13 0 0 1 1.13-1.13Z" /></svg>
+          </a>
+        </nav>
       </div>
 
       <div class="hero-code reveal">
-        <div class="terminal-card">
+        <aside class="terminal-card" aria-label="Profile summary terminal">
           <div class="terminal-topbar">
             <span></span>
             <span></span>
             <span></span>
-            <p>intro.ts</p>
+            <p><span class="terminal-identifier">mahin.exe</span><span class="terminal-label"> — profile</span></p>
           </div>
-          <div class="terminal-body">
-            <pre><code data-typing-code><span class="ts-keyword">const</span> <span class="ts-variable">intro</span> <span class="ts-operator">=</span> <span class="ts-punc">{</span>
-  <span class="ts-prop">name</span><span class="ts-punc">:</span> <span class="ts-string">"Mohammodullah Al Mahin"</span><span class="ts-punc">,</span>
-  <span class="ts-prop">university</span><span class="ts-punc">:</span> <span class="ts-string">"Southeast University"</span><span class="ts-punc">,</span>
-  <span class="ts-prop">interests</span><span class="ts-punc">:</span> <span class="ts-punc">[</span><span class="ts-string">"Cybersecurity"</span><span class="ts-punc">,</span> <span class="ts-string">"Automation"</span><span class="ts-punc">]</span><span class="ts-punc">,</span>
-  <span class="ts-prop">mindset</span><span class="ts-punc">:</span> <span class="ts-string">"Learn fast. Build deeply. Ship reliably."</span>
-<span class="ts-punc">}</span><span class="ts-punc">;</span></code></pre>
+          <div class="terminal-body hero-terminal-body">
+            <p class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">whoami</span></p>
+            <p class="terminal-output hero-terminal-name">Mohammodullah Al Mahin</p>
+            <p class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">focus</span></p>
+            <p class="terminal-output hero-terminal-focus">Cybersecurity &amp; Software Development</p>
+            <p class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">interests</span></p>
+            <ul class="terminal-interests">
+              <li><span class="terminal-interest terminal-interest-cyan">Ethical Hacking</span></li>
+              <li><span class="terminal-interest terminal-interest-blue">Linux</span></li>
+              <li><span class="terminal-interest terminal-interest-purple">Network Security</span></li>
+              <li><span class="terminal-interest terminal-interest-magenta">Software Development</span></li>
+            </ul>
+            <span class="hero-terminal-cursor" aria-hidden="true">_</span>
           </div>
-        </div>
+        </aside>
       </div>
 
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#projects">View Projects</a>
-        <a class="btn btn-ghost" href="#contact">Contact</a>
-      </div>
+      <a class="hero-scroll reveal" href="#about" aria-label="Scroll to About section">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" /></svg>
+      </a>
     </section>
 
-    <section id="about" class="section split-section" aria-label="About">
-      <div class="profile-card reveal">
-        <img src="./img/portrait.jpg" alt="Portrait of Mohammodullah Al Mahin" loading="lazy"
-          decoding="async" />
-      </div>
-      <div class="code-card reveal">
-        <div class="terminal-card">
-          <div class="terminal-topbar">
-            <span></span>
-            <span></span>
-            <span></span>
-            <p>about.ts</p>
-          </div>
-          <div class="terminal-body">
-            <pre><code><span class="ts-keyword">const</span> <span class="ts-variable">experience</span> <span class="ts-operator">=</span> <span class="ts-punc">[</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"Wing Member, Technical Activities"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"IEEE Computer Society SEU Student Branch Chapter"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"May 2026 - Present"</span>
-  <span class="ts-punc">}</span><span class="ts-punc">,</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"Sub Executive - Campaign Visual Specialist"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"Southeast University Photography &amp; Visual Art's Forum"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"Mar 2026 - Present"</span>
-  <span class="ts-punc">}</span><span class="ts-punc">,</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"Award Nominator - SEU Ambassador Award Program"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"Southeast University"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"Jul 2025 - Jan 2026"</span>
-  <span class="ts-punc">}</span><span class="ts-punc">,</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"Team Lead at IT &amp; Infrastructure"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"Southeast Computer Club"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"Apr 2025 - Jan 2026"</span>
-  <span class="ts-punc">}</span><span class="ts-punc">,</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"Sub Executive"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"Southeast Computer Club"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"Apr 2025 - Jan 2026"</span>
-  <span class="ts-punc">}</span><span class="ts-punc">,</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"Assistant Head of IT"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"Southeast Computer Club"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"Jan 2024 - Apr 2025"</span>
-  <span class="ts-punc">}</span><span class="ts-punc">,</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"General Member"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"Southeast Computer Club"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"Mar 2023 - Nov 2024"</span>
-  <span class="ts-punc">}</span><span class="ts-punc">,</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"Cadet Corporal"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"Bangladesh National Cadet Corps | BNCC"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"Mar 2020 - Jun 2022"</span>
-  <span class="ts-punc">}</span><span class="ts-punc">,</span>
-  <span class="ts-punc">{</span>
-    <span class="ts-prop">role</span><span class="ts-punc">:</span> <span class="ts-string">"General Member"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">org</span><span class="ts-punc">:</span> <span class="ts-string">"MUBC Film &amp; Photography Club"</span><span class="ts-punc">,</span>
-    <span class="ts-prop">period</span><span class="ts-punc">:</span> <span class="ts-string">"Apr 2018 - Mar 2020"</span>
-  <span class="ts-punc">}</span>
-<span class="ts-punc">]</span><span class="ts-punc">;</span></code></pre>
-          </div>
+    <section id="about" class="section about-section" aria-labelledby="about-title">
+      <header class="section-heading about-heading reveal">
+        <p class="eyebrow">A LITTLE MORE</p>
+        <h2 id="about-title">Beyond the Code.</h2>
+        <p class="section-subtitle">There's more to every journey than what appears on the screen.</p>
+      </header>
+
+      <div class="about-story-grid">
+        <figure class="profile-card about-portrait reveal">
+          <img src="./img/portrait.jpg" alt="Portrait of Mohammodullah Al Mahin" loading="lazy"
+            decoding="async" />
+        </figure>
+
+        <div class="about-story reveal">
+          <p>As a CSE student at Southeast University, I'm building my understanding of computing one class, question, and project at a time. I'm curious about what happens behind the tools people use every day and enjoy learning how things fit together.</p>
+          <p>When something catches my attention, I like to explore it for myself: trying ideas, working through problems, and learning from what does and doesn't work. I enjoy turning that process into practical projects I can keep improving.</p>
+          <p>Being involved in university organizations has made collaboration an important part of my student journey. I want to keep growing as a student and teammate, and work toward a future in cybersecurity.</p>
         </div>
+
+        <aside class="journey-terminal reveal" aria-label="Personal learning journey log">
+          <div class="terminal-card">
+            <div class="terminal-topbar">
+              <span></span>
+              <span></span>
+              <span></span>
+              <p>journey.log</p>
+            </div>
+            <div class="terminal-body journey-terminal-body">
+              <p class="journey-command"><span class="journey-prompt">$</span> <span class="journey-cmd">cat</span> <span class="journey-file">journey.log</span></p>
+              <ol class="journey-list">
+                <li><span class="journey-label">curiosity</span><span>Always asking how things work.</span></li>
+                <li><span class="journey-label">learning</span><span>Exploring, experimenting, improving.</span></li>
+                <li><span class="journey-label">building</span><span>Turning ideas into practical projects.</span></li>
+                <li><span class="journey-label">collaboration</span><span>Growing through shared work.</span></li>
+                <li><span class="journey-label">ambition</span><span>Working toward a future in cybersecurity.</span></li>
+              </ol>
+              <p class="journey-command journey-mindset-command"><span class="journey-prompt">$</span> <span class="journey-cmd">echo</span> <span class="journey-variable">$MINDSET</span></p>
+              <p class="journey-mindset"><span>Learn.</span> <span>Build.</span> <span>Improve.</span><span class="journey-cursor" aria-hidden="true">_</span></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="experience-section">
+        <div class="experience-heading reveal">
+          <p class="eyebrow">PEOPLE &amp; PLACES</p>
+          <h3>Experience &amp; Involvement</h3>
+          <p class="section-subtitle">Roles and communities that have shaped my time as a student.</p>
+        </div>
+        <ol class="experience-timeline" data-experience-timeline aria-label="Organizational experience, newest first"></ol>
       </div>
     </section>
 
@@ -360,7 +376,7 @@
             <p>contact.sh</p>
           </div>
           <div class="terminal-body">
-            <p class="contact-intro"><span id="contact-typed"></span><span class="contact-cursor">|</span></p>
+            <p class="contact-intro">Open to cybersecurity and student tech initiatives. I am open to discussing ideas.</p>
             <div class="contact-links">
               <a href="mailto:almahincoc2@gmail.com" aria-label="Email" title="Email">
                 <svg viewBox="0 0 24 24" aria-hidden="true">

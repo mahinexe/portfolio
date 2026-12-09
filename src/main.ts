@@ -1,10 +1,11 @@
-const roles: string[] = [
-  "Enthusiast",
-  "Nerd",
-  "Geek"
-];
+import { renderExperienceTimeline } from "./about";
 
-const contactText = "Open to cybersecurity and student tech initiatives. I am open to discussing ideas.";
+const roles: string[] = [
+  "Cybersecurity Enthusiast",
+  "Aspiring Ethical Hacker",
+  "Software Developer",
+  "Linux Enthusiast"
+];
 
 type GalleryItem = {
   link?: string;
@@ -56,14 +57,12 @@ const galleryItems: GalleryItem[] = [
 ];
 
 const typingTarget = document.getElementById("typed-role");
-const contactTypingTarget = document.getElementById("contact-typed");
 const galleryGrid = document.getElementById("gallery-grid");
 const menuToggle = document.getElementById("menu-toggle") as HTMLButtonElement | null;
 const nav = document.getElementById("main-nav");
 const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".main-nav a"));
 const smoothScrollLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href^='#']"));
 const typingCodeElements = Array.from(document.querySelectorAll<HTMLElement>("[data-typing-code]"));
-const revealElements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const typedCodeElements = new Set<HTMLElement>();
 
@@ -298,15 +297,13 @@ const setupCodeTyping = (): void => {
 };
 
 const setupReveal = (): void => {
+  const revealElements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
   if (revealElements.length === 0) {
     return;
   }
 
   if (prefersReducedMotion) {
     revealElements.forEach((element) => element.classList.add("visible"));
-    if (contactTypingTarget) {
-      contactTypingTarget.textContent = contactText;
-    }
     return;
   }
 
@@ -322,16 +319,27 @@ const setupReveal = (): void => {
 
       const target = entry.target as HTMLElement;
       target.classList.add("visible");
-      
-      if (target.classList.contains("contact-terminal")) {
-        void startContactTyping();
-      }
-      
       observer.unobserve(target);
     });
   }, { threshold: 0.08, rootMargin: "0px 0px 60px 0px" });
 
   revealElements.forEach((element) => observer.observe(element));
+};
+
+const setupSectionTransitions = (): void => {
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section.section:not(.hero)"));
+  if (sections.length === 0 || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+    });
+  }, { rootMargin: "-12% 0px -12% 0px" });
+
+  sections.forEach((section) => observer.observe(section));
+  window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
 };
 
 const startRoleTyping = async (): Promise<void> => {
@@ -366,31 +374,15 @@ const startRoleTyping = async (): Promise<void> => {
   }
 };
 
-const startContactTyping = async (): Promise<void> => {
-  if (!contactTypingTarget) {
-    return;
-  }
-
-  if (prefersReducedMotion) {
-    contactTypingTarget.textContent = contactText;
-    return;
-  }
-
-  await sleep(400);
-
-  for (let i = 1; i <= contactText.length; i += 1) {
-    contactTypingTarget.textContent = contactText.slice(0, i);
-    await sleep(28 + Math.random() * 20);
-  }
-};
-
 const initialize = (): void => {
   renderGallery();
+  renderExperienceTimeline();
   setupMenu();
   setupTechGalaxy();
   setupSmoothScrolling();
   setupCodeTyping();
   setupReveal();
+  setupSectionTransitions();
   void startRoleTyping();
 };
 
