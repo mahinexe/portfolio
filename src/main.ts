@@ -78,6 +78,7 @@ const galleryItems: GalleryItem[] = [
 const typingTarget = document.getElementById("typed-role");
 const galleryGrid = document.getElementById("gallery-grid");
 const galleryDialog = document.getElementById("gallery-lightbox") as HTMLDialogElement | null;
+const currentYear = document.getElementById("current-year");
 const menuToggle = document.getElementById("menu-toggle") as HTMLButtonElement | null;
 const nav = document.getElementById("main-nav");
 const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".main-nav a"));
@@ -85,6 +86,10 @@ const smoothScrollLinks = Array.from(document.querySelectorAll<HTMLAnchorElement
 const typingCodeElements = Array.from(document.querySelectorAll<HTMLElement>("[data-typing-code]"));
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const typedCodeElements = new Set<HTMLElement>();
+
+if (currentYear) {
+  currentYear.textContent = String(new Date().getFullYear());
+}
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => {
   window.setTimeout(resolve, ms);
