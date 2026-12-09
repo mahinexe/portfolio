@@ -142,7 +142,7 @@
 
       <div class="about-story-grid">
         <figure class="profile-card about-portrait reveal">
-          <img src="./img/portrait.jpg" alt="Portrait of Mohammodullah Al Mahin" loading="lazy"
+          <img src="./img/portrait.png" alt="Portrait of Mohammodullah Al Mahin" loading="lazy"
             decoding="async" />
         </figure>
 
@@ -241,78 +241,43 @@
         <p class="eyebrow">SELECTED WORK</p>
         <h2>Projects</h2>
       </div>
-      <div class="projects-grid">
-        <article class="project reveal">
-          <img src="./img/project1.png" alt="Scholarship Allocation System" loading="lazy" decoding="async" />
-          <div class="project-content">
-            <h3>Scholarship Allocation System</h3>
-            <p>Greedy and 0/1 Knapsack allocation logic to balance merit and financial need.</p>
-            <p class="project-stack">C++ | Greedy | Dynamic Programming</p>
-            <a href="https://github.com/mahinexe/scholarship_allocation_system_project" target="_blank"
-              rel="noopener noreferrer">Open Repository</a>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <img src="./img/project2.png" alt="University Course Registration System" loading="lazy" decoding="async" />
-          <div class="project-content">
-            <h3>University Course Registration System</h3>
-            <p>Console-based registration workflow with undo/redo, conflict detection, and credit rules.</p>
-            <p class="project-stack">C | Linked List | Stack</p>
-            <a href="https://github.com/mahinexe/university-course-registration-system_project" target="_blank"
-              rel="noopener noreferrer">Open Repository</a>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <img src="./img/project3.png" alt="JARVIS Assistant" loading="lazy" decoding="async" />
-          <div class="project-content">
-            <h3>JARVIS Assistant</h3>
-            <p>Voice-oriented assistant with practical automation routines and command integrations.</p>
-            <p class="project-stack">Python | Automation | AI Assistant</p>
-            <a href="https://github.com/mahinexe/JARVIS" target="_blank" rel="noopener noreferrer">Open Repository</a>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <img src="./img/project4.png" alt="AES Encryption and Decryption" loading="lazy" decoding="async" />
-          <div class="project-content">
-            <h3>AES Encryption &amp; Decryption</h3>
-            <p>Private, browser-based AES-GCM encryption and decryption that keeps sensitive data local.</p>
-            <p class="project-stack">HTML | Web Crypto API | AES-GCM</p>
-            <a href="https://github.com/mahinexe/AES-Encryption-Decryption" target="_blank"
-              rel="noopener noreferrer">Open Repository</a>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <img src="./img/project5.png" alt="CalcNova calculator" loading="lazy" decoding="async" />
-          <div class="project-content">
-            <h3>CalcNova</h3>
-            <p>Offline-first calculator with scientific tools, number-base operations, and unit conversions.</p>
-            <p class="project-stack">Flutter | Dart | Android &amp; Linux</p>
-            <a href="https://github.com/mahinexe/CalcNova" target="_blank" rel="noopener noreferrer">Open Repository</a>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <img src="./img/project6.png" alt="Image compression using SVD" loading="lazy" decoding="async" />
-          <div class="project-content">
-            <h3>Image Compression Using SVD</h3>
-            <p>Python project exploring low-rank matrix approximation for image reconstruction and compression.</p>
-            <p class="project-stack">Python | NumPy | Matplotlib | SVD</p>
-            <a href="https://github.com/mahinexe/imageSVD" target="_blank" rel="noopener noreferrer">Open Repository</a>
-          </div>
-        </article>
-      </div>
+      <p class="projects-intro reveal">
+        Software, security, and computing projects built through coursework, experimentation, and practical problem-solving.
+      </p>
+      <div class="project-filters reveal" data-project-filters role="group" aria-label="Filter projects"></div>
+      <p class="sr-only" data-project-count role="status" aria-live="polite"></p>
+      <div class="projects-grid" data-project-grid></div>
+      <p class="project-empty-state" data-project-empty hidden>No projects match this category yet.</p>
+      <dialog class="project-dialog" data-project-dialog></dialog>
     </section>
 
-    <section id="gallery" class="section">
+    <section id="gallery" class="section" aria-labelledby="gallery-heading">
       <div class="section-heading reveal">
         <p class="eyebrow">MEMORIES</p>
-        <h2>Gallery</h2>
+        <h2 id="gallery-heading">Gallery</h2>
       </div>
-      <div id="gallery-grid" class="gallery-grid reveal"></div>
+      <div id="gallery-grid" class="gallery-grid reveal" role="list"></div>
+      <dialog id="gallery-lightbox" class="gallery-lightbox" aria-label="Gallery image viewer">
+        <div class="gallery-lightbox-shell">
+          <header class="gallery-lightbox-header">
+            <p class="gallery-lightbox-count" data-gallery-count aria-live="polite"></p>
+            <button class="gallery-lightbox-close" type="button" data-gallery-close aria-label="Close image viewer">Close</button>
+          </header>
+          <div class="gallery-lightbox-stage" data-gallery-stage>
+            <button class="gallery-lightbox-nav is-previous" type="button" data-gallery-previous aria-label="Previous image">
+              <span aria-hidden="true">←</span>
+            </button>
+            <img class="gallery-lightbox-image" data-gallery-image alt="">
+            <button class="gallery-lightbox-nav is-next" type="button" data-gallery-next aria-label="Next image">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <footer class="gallery-lightbox-footer">
+            <p class="gallery-lightbox-caption" data-gallery-caption></p>
+            <a class="gallery-lightbox-source" data-gallery-source target="_blank" rel="noopener noreferrer">Open original post ↗</a>
+          </footer>
+        </div>
+      </dialog>
     </section>
 
     <section id="education" class="section">
@@ -320,46 +285,73 @@
         <p class="eyebrow">EDUCATION</p>
         <h2>Academic Journey</h2>
       </div>
-      <div class="education-grid reveal">
-        <article class="edu-card">
-          <div class="edu-top">
-            <p class="edu-year">B.Sc. (2022-Present)</p>
-            <span class="edu-badge is-current">Ongoing</span>
-          </div>
-          <h3>Bachelor of Science in Computer Science and Engineering</h3>
-          <p class="edu-school"><a href="https://seu.edu.bd/" target="_blank" rel="noopener noreferrer">Southeast
-              University, Bangladesh</a></p>
-          <ul>
-            <li>Batch 65</li>
-          </ul>
-        </article>
-        <article class="edu-card">
-          <div class="edu-top">
-            <p class="edu-year">HSC(2022)</p>
-            <span class="edu-badge">GPA 5.00</span>
-          </div>
-          <h3>Higher Secondary Certificate</h3>
-          <p class="edu-school"><a href="https://www.dcc.edu.bd/" target="_blank" rel="noopener noreferrer">Dhaka
-              Commerce College</a></p>
-          <ul>
-            <li>Science</li>
-            <li>Board: Dhaka</li>
-          </ul>
-        </article>
-        <article class="edu-card">
-          <div class="edu-top">
-            <p class="edu-year">SSC(2020)</p>
-            <span class="edu-badge">GPA 5.00</span>
-          </div>
-          <h3>Secondary School Certificate</h3>
-          <p class="edu-school"><a href="https://mubc.edu.bd/" target="_blank" rel="noopener noreferrer">Monipur High
-              School</a></p>
-          <ul>
-            <li>Science</li>
-            <li>Board: Dhaka</li>
-          </ul>
-        </article>
-      </div>
+      <ol class="education-grid reveal" aria-label="Academic records, newest first">
+        <li class="education-entry is-current">
+          <span class="edu-marker" aria-hidden="true"></span>
+          <article class="edu-card is-current">
+            <div class="edu-top">
+              <p class="edu-year">2022 – Present</p>
+              <span class="edu-badge is-current">Ongoing</span>
+            </div>
+            <div class="edu-title-row">
+              <svg class="edu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m3 9 9-5 9 5-9 5-9-5Z" />
+                <path d="M7 11.2v4.3c2.9 2.2 7.1 2.2 10 0v-4.3M21 9v6" />
+              </svg>
+              <h3>Bachelor of Science in Computer Science and Engineering</h3>
+            </div>
+            <p class="edu-school"><a href="https://seu.edu.bd/" target="_blank" rel="noopener noreferrer">Southeast
+                University, Bangladesh</a></p>
+            <ul class="edu-facts">
+              <li>Batch 65</li>
+            </ul>
+          </article>
+        </li>
+        <li class="education-entry">
+          <span class="edu-marker" aria-hidden="true"></span>
+          <article class="edu-card">
+            <div class="edu-top">
+              <p class="edu-year">2022</p>
+              <span class="edu-badge is-grade">GPA 5.00</span>
+            </div>
+            <div class="edu-title-row">
+              <svg class="edu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v12.5H7A2 2 0 0 1 5 17.5v-13Z" />
+                <path d="M5 17.5a2 2 0 0 1 2-2h12M9 8h6M9 11.5h6" />
+              </svg>
+              <h3>Higher Secondary Certificate</h3>
+            </div>
+            <p class="edu-school"><a href="https://www.dcc.edu.bd/" target="_blank" rel="noopener noreferrer">Dhaka
+                Commerce College</a></p>
+            <ul class="edu-facts">
+              <li>Group: Science</li>
+              <li>Board: Dhaka Board</li>
+            </ul>
+          </article>
+        </li>
+        <li class="education-entry">
+          <span class="edu-marker" aria-hidden="true"></span>
+          <article class="edu-card">
+            <div class="edu-top">
+              <p class="edu-year">2020</p>
+              <span class="edu-badge is-grade">GPA 5.00</span>
+            </div>
+            <div class="edu-title-row">
+              <svg class="edu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 20V8l8-4 8 4v12M2.5 20h19" />
+                <path d="M8 10h2v2H8zM14 10h2v2h-2zM10 20v-4h4v4" />
+              </svg>
+              <h3>Secondary School Certificate</h3>
+            </div>
+            <p class="edu-school"><a href="https://mubc.edu.bd/" target="_blank" rel="noopener noreferrer">Monipur High
+                School</a></p>
+            <ul class="edu-facts">
+              <li>Group: Science</li>
+              <li>Board: Dhaka Board</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
     </section>
 
     <section id="contact" class="section">
@@ -376,60 +368,67 @@
             <p>contact.sh</p>
           </div>
           <div class="terminal-body">
-            <p class="contact-intro">Open to cybersecurity and student tech initiatives. I am open to discussing ideas.</p>
+            <p class="contact-intro" data-typing-code>Open to cybersecurity and student tech initiatives. I am open to discussing ideas.</p>
             <div class="contact-links">
-              <a href="mailto:almahincoc2@gmail.com" aria-label="Email" title="Email">
+              <a href="mailto:almahincoc2@gmail.com" data-social="email" aria-label="Email" title="Email">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M2 6.75A2.75 2.75 0 0 1 4.75 4h14.5A2.75 2.75 0 0 1 22 6.75v10.5A2.75 2.75 0 0 1 19.25 20H4.75A2.75 2.75 0 0 1 2 17.25V6.75Zm2.42-.25L12 11.85l7.58-5.35H4.42Zm15.08 1.84-6.9 4.87a1 1 0 0 1-1.2 0L4.5 8.34v8.91c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25V8.34Z" />
                 </svg>
                 <span class="sr-only">Email</span>
               </a>
-              <a href="https://github.com/mahinexe" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+              <a href="https://github.com/mahinexe" data-social="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
                 title="GitHub">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
-                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.1.69-.22.69-.48v-1.89c-2.8.61-3.39-1.19-3.39-1.19-.46-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.02 1.53 1.02.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.35-2.23-.25-4.57-1.12-4.57-4.97 0-1.1.39-2 1.02-2.71-.1-.25-.45-1.28.1-2.67 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.85c.85 0 1.71.11 2.52.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.39.2 2.42.1 2.67.63.71 1.02 1.61 1.02 2.71 0 3.86-2.34 4.71-4.58 4.97.36.31.68.92.68 1.86v2.76c0 .27.18.59.69.48A10 10 0 0 0 12 2Z" />
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
                 </svg>
                 <span class="sr-only">GitHub</span>
               </a>
-              <a href="https://www.linkedin.com/in/mahinexe334" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.linkedin.com/in/mahinexe334" data-social="linkedin" target="_blank" rel="noopener noreferrer"
                 aria-label="LinkedIn" title="LinkedIn">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
-                    d="M6.94 8.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM5.5 10h2.88v8.5H5.5V10Zm4.57 0h2.76v1.16h.04c.38-.72 1.32-1.48 2.72-1.48 2.9 0 3.43 1.91 3.43 4.39v4.43h-2.88v-3.93c0-.94-.02-2.15-1.31-2.15-1.31 0-1.51 1.02-1.51 2.08v4h-2.88V10Z" />
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
                 </svg>
                 <span class="sr-only">LinkedIn</span>
               </a>
-              <a href="https://www.facebook.com/myself.mahin" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.facebook.com/myself.mahin" data-social="facebook" target="_blank" rel="noopener noreferrer"
                 aria-label="Facebook" title="Facebook">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
-                    d="M13.5 22v-8h2.7l.4-3h-3.1V9.2c0-.87.24-1.46 1.5-1.46h1.6V5.1c-.28-.04-1.23-.1-2.33-.1-2.31 0-3.89 1.41-3.89 4v2H8v3h2.38v8h3.12Z" />
+                    d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12S0 5.417 0 12.044c0 5.628 3.874 10.35 9.101 11.647Z" />
                 </svg>
                 <span class="sr-only">Facebook</span>
               </a>
-              <a href="https://www.instagram.com/mahin.exe" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.instagram.com/mahin.exe" data-social="instagram" target="_blank" rel="noopener noreferrer"
                 aria-label="Instagram" title="Instagram">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.5A2.5 2.5 0 0 0 4.5 7v10A2.5 2.5 0 0 0 7 19.5h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5H7Zm5 2.75A4.75 4.75 0 1 1 7.25 12 4.75 4.75 0 0 1 12 7.25Zm0 2.5A2.25 2.25 0 1 0 14.25 12 2.25 2.25 0 0 0 12 9.75Zm5.12-3.06a1.13 1.13 0 1 1-1.13 1.13 1.13 1.13 0 0 1 1.13-1.13Z" />
+                  <defs>
+                    <linearGradient id="instagram-gradient" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FCAF45" />
+                      <stop offset=".5" stop-color="#FD1D1D" />
+                      <stop offset="1" stop-color="#833AB4" />
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#instagram-gradient)"
+                    d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.457.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
                 </svg>
                 <span class="sr-only">Instagram</span>
               </a>
-              <a href="https://x.com/myselfmahin" target="_blank" rel="noopener noreferrer" aria-label="Twitter"
-                title="Twitter">
+              <a href="https://x.com/myselfmahin" data-social="x" target="_blank" rel="noopener noreferrer" aria-label="X"
+                title="X">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
-                    d="M18.9 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L6.6 21H3.4l7.5-8.7L3 3h6.6l4.5 5.5L18.9 3Zm-1.1 16h1.8L8.6 4.9H6.7L17.8 19Z" />
+                    d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" />
                 </svg>
-                <span class="sr-only">Twitter</span>
+                <span class="sr-only">X</span>
               </a>
-              <a href="https://www.snapchat.com/add/being_lame" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.snapchat.com/add/being_lame" data-social="snapchat" target="_blank" rel="noopener noreferrer"
                 aria-label="Snapchat" title="Snapchat">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
-                    d="M12 2.2c3.36 0 5.87 2.37 5.87 5.78v2.2c0 .26.08.47.26.65.36.35.95.52 1.53.7.3.09.58.18.82.28.35.14.46.58.2.86-.54.6-1.4 1-2.39 1.14-.1.85-.37 1.5-.84 1.99-.58.6-1.4.94-2.42 1.02-.26.56-.88 1.06-1.98 1.06-1.1 0-1.72-.5-1.98-1.06-1.02-.08-1.84-.42-2.42-1.02-.47-.49-.74-1.14-.84-1.99-.99-.14-1.85-.54-2.39-1.14-.26-.28-.15-.72.2-.86.24-.1.52-.19.82-.28.58-.18 1.17-.35 1.53-.7.18-.18.26-.39.26-.65V7.98C6.13 4.57 8.64 2.2 12 2.2Z" />
+                    d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z" />
                 </svg>
                 <span class="sr-only">Snapchat</span>
               </a>

@@ -1,4 +1,5 @@
 import { renderExperienceTimeline } from "./about";
+import { initializeProjects } from "./projects";
 
 const roles: string[] = [
   "Cybersecurity Enthusiast",
@@ -8,56 +9,75 @@ const roles: string[] = [
 ];
 
 type GalleryItem = {
-  link?: string;
-  image?: string;
+  link: string;
+  image: string;
   description: string;
+  width: number;
+  height: number;
 };
 
 const galleryItems: GalleryItem[] = [
   {
     link: "https://www.facebook.com/share/1AoEhkAh69/",
     image: "./img/gallery-1.jpg",
-    description: "Volunteers of Southeast University 8th Convocation"
+    description: "Volunteers of Southeast University 8th Convocation",
+    width: 2048,
+    height: 1365
   },
   {
     link: "https://www.facebook.com/share/1FMeEmMBaf/",
     image: "./img/gallery-2.jpg",
-    description: "IT Team, Southeast University 8th Convocation"
+    description: "IT Team, Southeast University 8th Convocation",
+    width: 2048,
+    height: 1542
   },
   {
     link: "https://www.facebook.com/share/18LNp7RSja/",
     image: "./img/gallery-3.jpg",
-    description: "CSE Dept. Volunteers at Southeast University 8th Convocation"
+    description: "CSE Dept. Volunteers at Southeast University 8th Convocation",
+    width: 1008,
+    height: 756
   },
   {
     link: "https://www.facebook.com/share/17G7ofCQkW/",
     image: "./img/gallery-4.jpg",
-    description: "Team SEUCC with respected faculties and chairman of CSE Dept. SEU"
+    description: "Team SEUCC with respected faculties and chairman of CSE Dept. SEU",
+    width: 2048,
+    height: 1365
   },
   {
     link: "https://www.facebook.com/share/18LNp7RSja/",
     image: "./img/gallery-5.jpg",
-    description: "Receiving certificate of Assistant Head of IT Team, SEUCC from honorable Mohammad Ashraful Hoque sir"
+    description: "Receiving certificate of Assistant Head of IT Team, SEUCC from honorable Mohammad Ashraful Hoque sir",
+    width: 2048,
+    height: 1365
   },
   {
     link: "https://www.facebook.com/share/1KjiBi3xwU/",
     image: "./img/gallery-6.jpg",
-    description: "Receiving award for best volunteer from honorable Farhad Uz Zaman sir"
+    description: "Receiving award for best volunteer from honorable Farhad Uz Zaman sir",
+    width: 2048,
+    height: 1365
   },
   {
     link: "https://www.facebook.com/share/1DxBkxEWKG/",
     image: "./img/gallery-7.jpg",
-    description: "Taking interview for SEUCC Membership"
+    description: "Taking interview for SEUCC Membership",
+    width: 2048,
+    height: 1365
   },
   {
     link: "https://www.facebook.com/share/1DDzgX6Pcc/",
     image: "./img/gallery-8.jpg",
-    description: "With Honorable Dr. Yousuf Mahbubul Islam sir, VC, Southeast University, for securing 171th position at the Hackfinity Battle. From March 17 to March 20, our team, \"The Unknown.SEU\", from Southeast University, participated in the TryHackMe CTF Hackfinity Battle, an international cybersecurity competition with 4,237 teams and 26,134 players worldwide."
+    description: "With Honorable Dr. Yousuf Mahbubul Islam sir, VC, Southeast University, for securing 171th position at the Hackfinity Battle. From March 17 to March 20, our team, \"The Unknown.SEU\", from Southeast University, participated in the TryHackMe CTF Hackfinity Battle, an international cybersecurity competition with 4,237 teams and 26,134 players worldwide.",
+    width: 2048,
+    height: 1365
   }
 ];
 
 const typingTarget = document.getElementById("typed-role");
 const galleryGrid = document.getElementById("gallery-grid");
+const galleryDialog = document.getElementById("gallery-lightbox") as HTMLDialogElement | null;
 const menuToggle = document.getElementById("menu-toggle") as HTMLButtonElement | null;
 const nav = document.getElementById("main-nav");
 const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".main-nav a"));
@@ -70,18 +90,6 @@ const sleep = (ms: number): Promise<void> => new Promise((resolve) => {
   window.setTimeout(resolve, ms);
 });
 
-const isFacebookLink = (url: string): boolean => /facebook\.com/i.test(url);
-
-const isAllowedUrl = (url: string): boolean => {
-  try {
-    // Accept both absolute URLs and local relative paths.
-    const parsed = new URL(url, window.location.href);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
-  } catch {
-    return false;
-  }
-};
-
 const createSvgIcon = (pathD: string): SVGSVGElement => {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
@@ -92,75 +100,132 @@ const createSvgIcon = (pathD: string): SVGSVGElement => {
   return svg;
 };
 
-const facebookIconPath = "M13.5 22v-8h2.7l.4-3h-3.1V9.2c0-.87.24-1.46 1.5-1.46h1.6V5.1c-.28-.04-1.23-.1-2.33-.1-2.31 0-3.89 1.41-3.89 4v2H8v3h2.38v8h3.12Z";
-const linkIconPath = "M13.06 8.11l1.415 1.415a7 7 0 0 1 0 9.9l-.354.353a7 7 0 1 1-9.9-9.9l1.415 1.415a5 5 0 1 0 7.07 7.07l.354-.353a5 5 0 0 0 0-7.07l-1.414-1.415 1.415-1.414zm6.718-6.719a7 7 0 0 1 0 9.9l-1.414-1.414a5 5 0 0 0-7.071-7.071l-.354.353a5 5 0 0 0 0 7.071l1.414 1.415-1.414 1.414-1.415-1.414a7 7 0 0 1 0-9.9l.354-.354a7 7 0 0 1 9.9 0z";
-
 const renderGallery = (): void => {
-  if (!galleryGrid) {
+  if (!galleryGrid || !galleryDialog) {
     return;
   }
 
   galleryGrid.textContent = "";
 
-  galleryItems.forEach((item) => {
-    const hasLink = Boolean(item.link && item.link.trim().length > 0);
+  const image = galleryDialog.querySelector<HTMLImageElement>("[data-gallery-image]");
+  const caption = galleryDialog.querySelector<HTMLElement>("[data-gallery-caption]");
+  const count = galleryDialog.querySelector<HTMLElement>("[data-gallery-count]");
+  const source = galleryDialog.querySelector<HTMLAnchorElement>("[data-gallery-source]");
+  const closeButton = galleryDialog.querySelector<HTMLButtonElement>("[data-gallery-close]");
+  const previousButton = galleryDialog.querySelector<HTMLButtonElement>("[data-gallery-previous]");
+  const nextButton = galleryDialog.querySelector<HTMLButtonElement>("[data-gallery-next]");
+  const stage = galleryDialog.querySelector<HTMLElement>("[data-gallery-stage]");
+  if (!image || !caption || !count || !source || !closeButton || !previousButton || !nextButton || !stage) {
+    return;
+  }
 
-    const card = document.createElement("article");
-    card.className = "gallery-card";
+  let activeIndex = 0;
+  let activeTrigger: HTMLButtonElement | null = null;
+  let previousBodyOverflow = "";
+  let touchStartX: number | null = null;
 
-    const preview = document.createElement("div");
-    preview.className = "gallery-preview";
+  const showImage = (index: number): void => {
+    activeIndex = (index + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[activeIndex];
+    image.src = item.image;
+    image.alt = item.description;
+    image.width = item.width;
+    image.height = item.height;
+    image.classList.remove("is-unavailable");
+    stage.classList.remove("is-unavailable");
+    caption.textContent = item.description;
+    count.textContent = `${activeIndex + 1} / ${galleryItems.length}`;
+    source.href = item.link;
+  };
 
-    if (item.image && isAllowedUrl(item.image)) {
-      const img = document.createElement("img");
-      img.src = item.image;
-      img.alt = item.description;
-      img.loading = "lazy";
-      if (hasLink && item.link && isAllowedUrl(item.link)) {
-        const imgLink = document.createElement("a");
-        imgLink.href = item.link;
-        imgLink.target = "_blank";
-        imgLink.rel = "noopener noreferrer";
-        imgLink.className = "gallery-preview-imglink";
-        imgLink.appendChild(img);
-        preview.appendChild(imgLink);
-      } else {
-        preview.appendChild(img);
-      }
-    } else if (hasLink && item.link && isAllowedUrl(item.link)) {
-      const anchor = document.createElement("a");
-      anchor.href = item.link;
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
-      anchor.className = "gallery-preview-link";
-      anchor.appendChild(createSvgIcon(isFacebookLink(item.link) ? facebookIconPath : linkIconPath));
-      const label = document.createElement("span");
-      label.textContent = isFacebookLink(item.link) ? "View on Facebook" : "Open Link";
-      anchor.appendChild(label);
-      preview.appendChild(anchor);
-    } else {
-      preview.classList.add("gallery-preview-empty");
-      preview.textContent = "No link available";
-    }
+  const openViewer = (index: number, trigger: HTMLButtonElement): void => {
+    activeTrigger = trigger;
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    showImage(index);
+    galleryDialog.showModal();
+    closeButton.focus();
+  };
 
-    card.appendChild(preview);
+  galleryItems.forEach((item, index) => {
+    const card = document.createElement("figure");
+    card.className = `gallery-card${index === 0 || index === 5 ? " is-featured" : ""}`;
+    card.style.setProperty("--gallery-aspect", `${item.width} / ${item.height}`);
+    card.setAttribute("role", "listitem");
 
-    const content = document.createElement("div");
-    content.className = "gallery-content";
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = `gallery-open gallery-open-${index % 4}`;
+    trigger.setAttribute("aria-label", `View image ${index + 1} of ${galleryItems.length}: ${item.description}`);
+    trigger.addEventListener("click", () => openViewer(index, trigger));
 
-    const desc = document.createElement("p");
-    const prompt = document.createElement("span");
-    prompt.className = "gc-prompt";
-    prompt.textContent = "$ echo ";
-    const str = document.createElement("span");
-    str.className = "gc-string";
-    str.textContent = `"${item.description}"`;
-    desc.appendChild(prompt);
-    desc.appendChild(str);
-    content.appendChild(desc);
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = "";
+    img.width = item.width;
+    img.height = item.height;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", () => {
+      trigger.classList.add("is-unavailable");
+      trigger.setAttribute("aria-label", `Image unavailable: ${item.description}`);
+    });
 
-    card.appendChild(content);
+    const affordance = document.createElement("span");
+    affordance.className = "gallery-view-indicator";
+    affordance.setAttribute("aria-hidden", "true");
+    affordance.appendChild(createSvgIcon("M15 3h6v6M21 3l-8 8M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"));
+    trigger.append(img, affordance);
+    card.appendChild(trigger);
+
+    const figcaption = document.createElement("figcaption");
+    figcaption.className = "gallery-caption";
+    figcaption.textContent = item.description;
+    card.appendChild(figcaption);
     galleryGrid.appendChild(card);
+  });
+
+  closeButton.addEventListener("click", () => galleryDialog.close());
+  previousButton.addEventListener("click", () => showImage(activeIndex - 1));
+  nextButton.addEventListener("click", () => showImage(activeIndex + 1));
+  galleryDialog.addEventListener("click", (event) => {
+    if (event.target === galleryDialog) {
+      galleryDialog.close();
+    }
+  });
+  galleryDialog.addEventListener("close", () => {
+    document.body.style.overflow = previousBodyOverflow;
+    activeTrigger?.focus();
+    activeTrigger = null;
+  });
+  galleryDialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showImage(activeIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showImage(activeIndex + 1);
+    }
+  });
+  stage.addEventListener("pointerdown", (event) => {
+    touchStartX = event.pointerType === "touch" ? event.clientX : null;
+  });
+  stage.addEventListener("pointerup", (event) => {
+    if (touchStartX === null) {
+      return;
+    }
+    const delta = event.clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(delta) > 48) {
+      showImage(activeIndex + (delta < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener("pointercancel", () => {
+    touchStartX = null;
+  });
+  image.addEventListener("error", () => {
+    image.classList.add("is-unavailable");
+    stage.classList.add("is-unavailable");
   });
 };
 
@@ -377,6 +442,7 @@ const startRoleTyping = async (): Promise<void> => {
 const initialize = (): void => {
   renderGallery();
   renderExperienceTimeline();
+  initializeProjects();
   setupMenu();
   setupTechGalaxy();
   setupSmoothScrolling();

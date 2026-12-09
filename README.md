@@ -29,6 +29,12 @@ dist/                Browser bundles
 index.html           Portfolio page
 ```
 
+## Adding a project
+
+Project content lives in the `projects` registry in `src/projects.ts`. Before adding an entry, inspect the repository README, source, dependencies, and available documentation to verify its purpose, features, and technologies. Review candidate images in `img/` and only use screenshots that can be confidently matched to the project.
+
+Add the project record with its repository URL, concise description, technologies, categories, screenshot paths and dimensions, and factual detail-view content. Add a live demo or download link only when its destination is verified. Keep category names in sync with the `ProjectCategory` type and `projectCategories` list. Then run `npm run build`.
+
 ## Connect
 
 - GitHub: [@mahinexe](https://github.com/mahinexe)
