@@ -1,4 +1,5 @@
 type SoundKind = "ui" | "tag" | "card" | "control";
+type AudioContextWindow = Window & { webkitAudioContext?: typeof AudioContext };
 
 const tagSelector = [
   ".project-filter",
@@ -71,16 +72,18 @@ const resumeAudio = (event: Event): void => {
   }
 
   if (!audioContext) {
-    if (typeof window.AudioContext === "undefined") {
+    const AudioContextConstructor =
+      window.AudioContext ?? (window as AudioContextWindow).webkitAudioContext;
+    if (!AudioContextConstructor) {
       audioUnavailable = true;
       warnOnce("Hover audio is unavailable in this browser.");
       return;
     }
 
     try {
-      audioContext = new window.AudioContext();
+      audioContext = new AudioContextConstructor();
       outputGain = audioContext.createGain();
-      outputGain.gain.value = 0.16;
+      outputGain.gain.value = 0.3;
       outputGain.connect(audioContext.destination);
     } catch (error: unknown) {
       audioUnavailable = true;
@@ -141,14 +144,14 @@ const playSound = (kind: SoundKind): void => {
 
   try {
     if (kind === "tag") {
-      scheduleTone(1320, 980, now, 0.032, "triangle", 0.48);
-      scheduleTone(760, 1040, now + 0.027, 0.038, "sine", 0.42);
+      scheduleTone(1320, 980, now, 0.032, "triangle", 0.82);
+      scheduleTone(760, 1040, now + 0.034, 0.038, "sine", 0.78);
     } else if (kind === "card") {
-      scheduleTone(540, 760, now, 0.055, "sine", 0.48);
+      scheduleTone(540, 760, now, 0.055, "sine", 0.88);
     } else if (kind === "control") {
-      scheduleTone(680, 920, now, 0.06, "triangle", 0.55);
+      scheduleTone(680, 920, now, 0.06, "triangle", 0.88);
     } else {
-      scheduleTone(980, 620, now, 0.072, "sine", 0.78);
+      scheduleTone(980, 620, now, 0.072, "sine", 0.92);
     }
   } catch (error: unknown) {
     warnOnce("Unable to play a hover sound.", error);
@@ -204,6 +207,18 @@ const findSoundTarget = (element: Element): { target: HTMLElement; kind: SoundKi
   return null;
 };
 
+const playTouchInteractionSound = (event: Event): void => {
+  if (!event.isTrusted || !(event.target instanceof Element)) {
+    return;
+  }
+
+  const soundTarget = findSoundTarget(event.target);
+  if (soundTarget) {
+    resumeAudio(event);
+    playSoundAfterUnlock(soundTarget.kind);
+  }
+};
+
 export const initializeHoverSounds = (): void => {
   if (initialized) {
     return;
@@ -217,17 +232,14 @@ export const initializeHoverSounds = (): void => {
     if (
       !event.isTrusted ||
       event.pointerType !== "touch" ||
-      !event.isPrimary ||
-      !(event.target instanceof Element)
+      !event.isPrimary
     ) {
       return;
     }
 
-    const soundTarget = findSoundTarget(event.target);
-    if (soundTarget) {
-      playSoundAfterUnlock(soundTarget.kind);
-    }
+    playTouchInteractionSound(event);
   }, { capture: true, passive: true });
+  document.addEventListener("touchend", playTouchInteractionSound, { capture: true, passive: true });
   document.addEventListener("pointerover", (event: PointerEvent) => {
     if (
       !event.isTrusted ||
