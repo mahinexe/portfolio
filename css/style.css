@@ -4555,13 +4555,18 @@ main > .section:not(.hero).is-in-view::before {
 
 @media (max-width: 600px) {
   .certification-filters {
-    flex-wrap: nowrap;
-    margin-right: -3vw;
-    padding: 0.2rem 3vw 0.65rem 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-right: 0;
+    padding: 0.2rem 0 0.65rem;
+  }
+
+  .certification-filter {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 
   .certification-grid {

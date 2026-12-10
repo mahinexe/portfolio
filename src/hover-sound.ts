@@ -236,6 +236,19 @@ const handlePointerDown = (event: PointerEvent): void => {
   }
 };
 
+const handleClick = (event: MouseEvent): void => {
+  resumeAudio(event);
+
+  if (!event.isTrusted || event.detail === 0 || !(event.target instanceof Element)) {
+    return;
+  }
+
+  const soundTarget = findSoundTarget(event.target);
+  if (soundTarget) {
+    playSoundAfterUnlock(soundTarget.kind);
+  }
+};
+
 export const initializeHoverSounds = (): void => {
   if (initialized) {
     return;
@@ -243,7 +256,7 @@ export const initializeHoverSounds = (): void => {
   initialized = true;
 
   document.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true });
-  document.addEventListener("click", resumeAudio, true);
+  document.addEventListener("click", handleClick, true);
   document.addEventListener("keydown", resumeAudio, true);
   document.addEventListener("pointerup", (event: PointerEvent) => {
     if (
