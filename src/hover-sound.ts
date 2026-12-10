@@ -155,6 +155,17 @@ const playSound = (kind: SoundKind): void => {
   }
 };
 
+const playSoundAfterUnlock = (kind: SoundKind): void => {
+  if (audioContext?.state === "running") {
+    playSound(kind);
+    return;
+  }
+
+  if (resumePending) {
+    void resumePending.then(() => playSound(kind));
+  }
+};
+
 const findSoundTarget = (element: Element): { target: HTMLElement; kind: SoundKind } | null => {
   const customTarget = element.closest<HTMLElement>("[data-hover-sfx]");
   const customKind = customTarget?.dataset.hoverSfx;
@@ -202,6 +213,21 @@ export const initializeHoverSounds = (): void => {
   document.addEventListener("pointerdown", resumeAudio, { capture: true, passive: true });
   document.addEventListener("click", resumeAudio, true);
   document.addEventListener("keydown", resumeAudio, true);
+  document.addEventListener("pointerup", (event: PointerEvent) => {
+    if (
+      !event.isTrusted ||
+      event.pointerType !== "touch" ||
+      !event.isPrimary ||
+      !(event.target instanceof Element)
+    ) {
+      return;
+    }
+
+    const soundTarget = findSoundTarget(event.target);
+    if (soundTarget) {
+      playSoundAfterUnlock(soundTarget.kind);
+    }
+  }, { capture: true, passive: true });
   document.addEventListener("pointerover", (event: PointerEvent) => {
     if (
       !event.isTrusted ||
