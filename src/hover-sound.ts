@@ -246,6 +246,7 @@ export const initializeHoverSounds = (): void => {
       return;
     }
 
-    playSound(soundTarget.kind);
+    resumeAudio(event);
+    playSoundAfterUnlock(soundTarget.kind);
   });
 };
