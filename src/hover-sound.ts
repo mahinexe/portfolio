@@ -219,13 +219,30 @@ const playTouchInteractionSound = (event: Event): void => {
   }
 };
 
+const handlePointerDown = (event: PointerEvent): void => {
+  resumeAudio(event);
+
+  if (
+    event.pointerType === "touch" ||
+    !event.isPrimary ||
+    !(event.target instanceof Element)
+  ) {
+    return;
+  }
+
+  const soundTarget = findSoundTarget(event.target);
+  if (soundTarget) {
+    playSoundAfterUnlock(soundTarget.kind);
+  }
+};
+
 export const initializeHoverSounds = (): void => {
   if (initialized) {
     return;
   }
   initialized = true;
 
-  document.addEventListener("pointerdown", resumeAudio, { capture: true, passive: true });
+  document.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true });
   document.addEventListener("click", resumeAudio, true);
   document.addEventListener("keydown", resumeAudio, true);
   document.addEventListener("pointerup", (event: PointerEvent) => {
@@ -243,7 +260,7 @@ export const initializeHoverSounds = (): void => {
   document.addEventListener("pointerover", (event: PointerEvent) => {
     if (
       !event.isTrusted ||
-      event.pointerType !== "mouse" ||
+      (event.pointerType !== "mouse" && event.pointerType !== "pen") ||
       !window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches ||
       !(event.target instanceof Element)
     ) {
@@ -258,7 +275,6 @@ export const initializeHoverSounds = (): void => {
       return;
     }
 
-    resumeAudio(event);
-    playSoundAfterUnlock(soundTarget.kind);
+    playSound(soundTarget.kind);
   });
 };
