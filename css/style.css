@@ -3917,3 +3917,721 @@ main > .section:not(.hero).is-in-view::before {
     transition: none !important;
   }
 }
+
+.certification-intro {
+  max-width: 68ch;
+  font-family: "Geo", sans-serif;
+  font-size: 1.08rem;
+}
+
+.credential-subsection {
+  margin-top: 2.7rem;
+}
+
+.credential-subsection-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.credential-subsection-heading .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.credential-subsection-heading h3 {
+  margin: 0;
+  color: #e3f2f1;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  line-height: 1.25;
+}
+
+.credential-total {
+  flex: 0 0 auto;
+  padding-bottom: 0.12rem;
+  color: #91aaa9;
+  font-family: "Geo", sans-serif;
+  font-size: 0.9rem;
+}
+
+.certification-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.25rem 0 1.4rem;
+}
+
+.certification-filter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(24, 212, 191, 0.24);
+  border-radius: 999px;
+  background: rgba(13, 30, 35, 0.48);
+  color: #b2c5c3;
+  font-family: "Geo", sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 260ms ease, border-color 260ms ease, background-color 260ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.certification-filter::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(20, 230, 131, 0.2), rgba(24, 212, 191, 0.06));
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 360ms var(--interaction-ease);
+}
+
+.certification-filter::after {
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 35%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(162, 255, 216, 0.85), transparent);
+  content: "";
+  pointer-events: none;
+  transition: left 460ms var(--interaction-ease);
+}
+
+.certification-filter-1::before {
+  transform-origin: right;
+}
+
+.certification-filter-2::before {
+  background: linear-gradient(105deg, rgba(24, 212, 191, 0.06), rgba(20, 230, 131, 0.2));
+  transform-origin: center;
+}
+
+.certification-filter:hover,
+.certification-filter[aria-pressed="true"] {
+  border-color: rgba(24, 212, 191, 0.64);
+  color: #ddfff3;
+}
+
+.certification-filter[aria-pressed="true"] {
+  background-color: rgba(10, 52, 48, 0.56);
+}
+
+.certification-filter:hover::before,
+.certification-filter[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+
+.certification-filter:hover::after,
+.certification-filter:focus-visible::after {
+  left: 115%;
+}
+
+.certification-filter:focus-visible,
+.credential-view-button:focus-visible,
+.credential-verify-link:focus-visible,
+.certification-dialog-close:focus-visible,
+.certification-dialog-nav:focus-visible,
+.certification-dialog-verify:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.certification-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.05rem;
+}
+
+#certifications .credential-card[hidden] {
+  display: none;
+}
+
+.credential-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid rgba(142, 179, 176, 0.2);
+  border-radius: 13px;
+  background: linear-gradient(150deg, rgba(16, 31, 39, 0.92), rgba(9, 20, 27, 0.94));
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.credential-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(112deg, rgba(20, 230, 131, 0.11), rgba(24, 212, 191, 0.025) 55%, transparent);
+  content: "";
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--interaction-ease);
+}
+
+.credential-card::after {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -55%;
+  width: 45%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(119, 255, 204, 0.9), transparent);
+  content: "";
+  pointer-events: none;
+  transition: left 520ms var(--interaction-ease);
+}
+
+.credential-card.is-featured {
+  border-color: rgba(24, 212, 191, 0.36);
+}
+
+.credential-card.is-featured::before {
+  background: linear-gradient(112deg, rgba(20, 230, 131, 0.14), rgba(24, 212, 191, 0.035) 55%, transparent);
+}
+
+.credential-card:hover,
+.credential-card:focus-within {
+  border-color: rgba(24, 212, 191, 0.58);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.19);
+}
+
+.credential-card:hover::before,
+.credential-card:focus-within::before {
+  transform: scaleX(1);
+}
+
+.credential-card:hover::after,
+.credential-card:focus-within::after {
+  left: 112%;
+}
+
+.credential-visual,
+.credential-content {
+  position: relative;
+  z-index: 1;
+}
+
+.credential-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(142, 179, 176, 0.18);
+  background: #e9edef;
+}
+
+.credential-visual::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 22%, rgba(32, 215, 164, 0.13) 50%, transparent 78%);
+  content: "";
+  pointer-events: none;
+  transform: translateX(-105%);
+  transition: transform 560ms var(--interaction-ease);
+}
+
+.credential-card:hover .credential-visual::after,
+.credential-card:focus-within .credential-visual::after {
+  transform: translateX(105%);
+}
+
+.credential-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.credential-visual.is-unavailable::before {
+  position: absolute;
+  z-index: 2;
+  color: #51646a;
+  content: "Preview unavailable";
+  font-family: "Geo", sans-serif;
+  font-size: 0.92rem;
+}
+
+.credential-visual.is-unavailable img {
+  visibility: hidden;
+}
+
+.credential-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem;
+}
+
+.credential-category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0.18rem 0.58rem;
+  border: 1px solid rgba(24, 212, 191, 0.24);
+  border-radius: 999px;
+  background: rgba(7, 37, 37, 0.34);
+  color: #94ddcc;
+  font-family: "Geo", sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.credential-title {
+  margin: 0.68rem 0 0;
+  color: #e4eeee;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.credential-issuer {
+  margin: 0.5rem 0 0;
+  color: #b4c5c5;
+  font-family: "Geo", sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.credential-year {
+  margin: 0.18rem 0 0;
+  color: #89a4a2;
+  font-family: "Geo", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.credential-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.credential-view-button,
+.credential-verify-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  font-family: "Geo", sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.credential-view-button {
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0.56rem 0.82rem;
+  border: 1px solid rgba(24, 212, 191, 0.37);
+  border-radius: 7px;
+  background: rgba(9, 43, 42, 0.55);
+  color: #d3fff2;
+  cursor: pointer;
+  transition: color 260ms ease, border-color 260ms ease, background-color 260ms ease;
+}
+
+.credential-view-button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(20, 230, 131, 0.28), rgba(24, 212, 191, 0.12));
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 340ms var(--interaction-ease);
+}
+
+.credential-view-button:hover {
+  border-color: rgba(24, 212, 191, 0.78);
+  color: #f0fff8;
+}
+
+.credential-view-button:hover::before {
+  transform: scaleX(1);
+}
+
+.credential-action-arrow {
+  display: inline-block;
+  transition: transform 260ms var(--interaction-ease);
+}
+
+.credential-view-button:hover .credential-action-arrow,
+.credential-view-button:focus-visible .credential-action-arrow,
+.credential-verify-link:hover .credential-action-arrow,
+.credential-verify-link:focus-visible .credential-action-arrow {
+  transform: translate(2px, -2px);
+}
+
+.credential-verify-link {
+  position: relative;
+  color: #79d9c6;
+}
+
+.credential-verify-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.34rem;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), rgba(20, 230, 131, 0.32));
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms var(--interaction-ease);
+}
+
+.credential-verify-link:hover::after,
+.credential-verify-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.credential-card.is-filtered-in {
+  animation: credential-card-enter 300ms var(--interaction-ease) both;
+}
+
+@keyframes credential-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recognition-subsection {
+  margin-top: 3.2rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid rgba(142, 179, 176, 0.18);
+}
+
+.recognition-grid {
+  max-width: 850px;
+}
+
+.credential-card.is-recognition {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  border-color: rgba(172, 190, 163, 0.29);
+  background: linear-gradient(135deg, rgba(23, 33, 37, 0.95), rgba(12, 24, 29, 0.96));
+}
+
+.credential-card.is-recognition::before {
+  background: linear-gradient(112deg, rgba(165, 194, 149, 0.1), rgba(24, 212, 191, 0.025) 58%, transparent);
+}
+
+.credential-card.is-recognition .credential-visual {
+  height: 100%;
+  aspect-ratio: auto;
+  border-right: 1px solid rgba(172, 190, 163, 0.2);
+  border-bottom: 0;
+  background: #e9edef;
+}
+
+.credential-card.is-recognition .credential-category {
+  border-color: rgba(172, 190, 163, 0.35);
+  background: rgba(35, 47, 42, 0.45);
+  color: #c3d6b7;
+}
+
+.certification-dialog {
+  width: min(1080px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(24, 212, 191, 0.36);
+  border-radius: 15px;
+  background: #08121a;
+  color: var(--text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.62);
+}
+
+.certification-dialog::backdrop {
+  background: rgba(2, 8, 12, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+.certification-dialog-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100dvh - 2rem);
+}
+
+.certification-dialog-header,
+.certification-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(10, 21, 29, 0.97);
+}
+
+.certification-dialog-header {
+  border-bottom: 1px solid rgba(173, 204, 235, 0.12);
+}
+
+.certification-dialog-count,
+.certification-dialog-details h3,
+.certification-dialog-details p {
+  margin: 0;
+  font-family: "Geo", sans-serif;
+  line-height: 1.5;
+}
+
+.certification-dialog-count {
+  color: #9de8d4;
+  font-size: 0.96rem;
+}
+
+.certification-dialog-close,
+.certification-dialog-nav {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(24, 212, 191, 0.34);
+  background: rgba(4, 12, 18, 0.86);
+  color: #d9fff3;
+  cursor: pointer;
+  transition: color 240ms ease, border-color 240ms ease, background-color 240ms ease, transform 300ms var(--interaction-ease);
+}
+
+.certification-dialog-close {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 7px;
+  font-family: "Geo", sans-serif;
+  font-size: 0.95rem;
+}
+
+.certification-dialog-close:hover,
+.certification-dialog-nav:hover {
+  border-color: var(--accent);
+  background: rgba(24, 212, 191, 0.11);
+  color: #b7ffe0;
+}
+
+.certification-dialog-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 13rem;
+  max-height: calc(100dvh - 10rem);
+  padding: 0.8rem 4rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, rgba(24, 54, 53, 0.2), transparent 70%);
+  touch-action: pan-y;
+}
+
+.certification-dialog-stage.is-unavailable::after {
+  position: absolute;
+  color: #a8bac2;
+  content: "Preview unavailable";
+  font-family: "Geo", sans-serif;
+}
+
+.certification-dialog-image {
+  display: block;
+  width: 100%;
+  height: min(68dvh, 760px);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.certification-dialog-image.is-unavailable {
+  visibility: hidden;
+}
+
+.certification-dialog-nav {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  transform: translateY(-50%);
+}
+
+.certification-dialog-nav.is-previous {
+  left: 0.8rem;
+}
+
+.certification-dialog-nav.is-next {
+  right: 0.8rem;
+}
+
+.certification-dialog-nav.is-previous:hover {
+  transform: translate(-2px, -50%);
+}
+
+.certification-dialog-nav.is-next:hover {
+  transform: translate(2px, -50%);
+}
+
+.certification-dialog-footer {
+  align-items: flex-start;
+  border-top: 1px solid rgba(173, 204, 235, 0.12);
+}
+
+.certification-dialog-details {
+  min-width: 0;
+}
+
+.certification-dialog-details h3 {
+  color: #e3f2f1;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.certification-dialog-details p {
+  margin-top: 0.25rem;
+  color: #9db4b4;
+  font-size: 0.94rem;
+}
+
+.certification-dialog-verify {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-family: "Geo", sans-serif;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+@media (max-width: 980px) {
+  .certification-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 761px) and (max-width: 850px) {
+  .site-header {
+    gap: 0.65rem;
+    padding-inline: 0.85rem;
+  }
+
+  .main-nav {
+    gap: 0.55rem;
+  }
+
+  .main-nav a {
+    font-size: 0.78rem;
+    letter-spacing: 0.035em;
+  }
+}
+
+@media (max-width: 600px) {
+  .certification-filters {
+    flex-wrap: nowrap;
+    margin-right: -3vw;
+    padding: 0.2rem 3vw 0.65rem 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .certification-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .credential-content {
+    padding: 0.9rem;
+  }
+
+  .credential-card.is-recognition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .credential-card.is-recognition .credential-visual {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-right: 0;
+    border-bottom: 1px solid rgba(172, 190, 163, 0.2);
+  }
+
+  .certification-dialog {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: 12px;
+  }
+
+  .certification-dialog-shell {
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .certification-dialog-stage {
+    min-height: 10rem;
+    max-height: calc(100dvh - 9rem);
+    padding: 0.5rem 2.8rem;
+  }
+
+  .certification-dialog-image {
+    height: min(58dvh, 600px);
+  }
+
+  .certification-dialog-nav {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .certification-dialog-nav.is-previous {
+    left: 0.3rem;
+  }
+
+  .certification-dialog-nav.is-next {
+    right: 0.3rem;
+  }
+
+  .certification-dialog-footer {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .credential-subsection-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .certification-dialog-stage {
+    padding-inline: 2.45rem;
+  }
+}

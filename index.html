@@ -54,6 +54,7 @@
       <a href="#about">About</a>
       <a href="#stack">Stack</a>
       <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
       <a href="#gallery">Gallery</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -249,6 +250,66 @@
       <div class="projects-grid" data-project-grid></div>
       <p class="project-empty-state" data-project-empty hidden>No projects match this category yet.</p>
       <dialog class="project-dialog" data-project-dialog></dialog>
+    </section>
+
+    <section id="certifications" class="section certification-section" aria-labelledby="certifications-title">
+      <header class="section-heading reveal">
+        <p class="eyebrow">LEARNING &amp; RECOGNITION</p>
+        <h2 id="certifications-title">CERTIFICATIONS &amp; RECOGNITIONS</h2>
+        <p class="section-subtitle certification-intro">
+          A record of continued learning across cybersecurity, ethical hacking, and the tools that help me understand technology more deeply.
+        </p>
+      </header>
+
+      <div class="credential-subsection">
+        <div class="credential-subsection-heading">
+          <div>
+            <p class="eyebrow">TECHNICAL LEARNING</p>
+            <h3>Technical Certifications</h3>
+          </div>
+          <span class="credential-total">12 credentials</span>
+        </div>
+        <div class="certification-filters" data-certification-filters role="group" aria-label="Filter technical certifications"></div>
+        <p class="sr-only" data-certification-status role="status" aria-live="polite"></p>
+        <div class="certification-grid" data-certification-grid></div>
+      </div>
+
+      <div class="credential-subsection recognition-subsection">
+        <div class="credential-subsection-heading">
+          <div>
+            <p class="eyebrow">PROFESSIONAL COMMUNITY</p>
+            <h3>Professional Memberships &amp; Recognitions</h3>
+          </div>
+        </div>
+        <div class="recognition-grid" data-recognition-grid></div>
+      </div>
+
+      <dialog class="certification-dialog" data-certification-dialog aria-label="Credential viewer">
+        <div class="certification-dialog-shell">
+          <header class="certification-dialog-header">
+            <p class="certification-dialog-count" data-credential-count aria-live="polite"></p>
+            <button class="certification-dialog-close" type="button" data-credential-close aria-label="Close credential viewer">Close</button>
+          </header>
+          <div class="certification-dialog-stage" data-credential-stage>
+            <button class="certification-dialog-nav is-previous" type="button" data-credential-previous aria-label="Previous credential">
+              <span aria-hidden="true">←</span>
+            </button>
+            <img class="certification-dialog-image" data-credential-image alt="">
+            <button class="certification-dialog-nav is-next" type="button" data-credential-next aria-label="Next credential">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <footer class="certification-dialog-footer">
+            <div class="certification-dialog-details">
+              <h3 data-credential-title></h3>
+              <p data-credential-meta></p>
+            </div>
+            <a class="certification-dialog-verify" data-credential-verify target="_blank" rel="noopener noreferrer">
+              Verify Credential <span aria-hidden="true">↗</span>
+            </a>
+          </footer>
+        </div>
+      </dialog>
     </section>
 
     <section id="gallery" class="section" aria-labelledby="gallery-heading">

@@ -1,4 +1,6 @@
 import { renderExperienceTimeline } from "./about";
+import { initializeCertifications } from "./certifications";
+import { initializeHoverSounds } from "./hover-sound";
 import { initializeProjects } from "./projects";
 
 const roles: string[] = [
@@ -445,8 +447,10 @@ const startRoleTyping = async (): Promise<void> => {
 };
 
 const initialize = (): void => {
+  initializeHoverSounds();
   renderGallery();
   renderExperienceTimeline();
+  initializeCertifications();
   initializeProjects();
   setupMenu();
   setupTechGalaxy();
